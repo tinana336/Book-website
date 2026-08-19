@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authors - Online Book Library</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="authors.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white sticky-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="home.html">
+            <div class="logo-icon"><i class="bi bi-book-half"></i></div>
+            <div class="logo-text"><span>Online</span><strong>Book Library</strong></div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="books.html">Books</a></li>
+                <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+                <li class="nav-item"><a class="nav-link active" href="authors.html">Authors</a></li>
+                <li class="nav-item"><a class="nav-link" href="book-details.html">Book Details</a></li>
+                <li class="nav-item"><a class="nav-link" href="favorites.html">Favorites</a></li>
+            </ul>
+            <form class="d-flex search-box me-3" id="navSearchForm">
+                <input type="text" id="navSearch" class="form-control" placeholder="Search books, authors...">
+                <button class="btn search-btn" type="submit"><i class="bi bi-search"></i></button>
+            </form>
+            <a href="favorites.html" class="icon-button me-2"><i class="bi bi-heart"></i></a>
+            <button class="login-btn" id="loginBtn"><i class="bi bi-person"></i></button>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <section class="page-banner author-banner">
+        <div class="container">
+            <div class="banner-shell">
+                <div class="banner-copy">
+                    <div class="banner-icon"><i class="bi bi-people"></i></div>
+                    <div><h1>Authors</h1><p>Explore your favorite authors and<br>discover their amazing books.</p></div>
+                </div>
+               
+            </div>
+        </div>
+    </section>
+
+    <section class="authors-main">
+        <div class="container">
+            <div class="row g-4">
+                <aside class="col-lg-3">
+                    <div class="author-filter-card">
+                        <h5>Filter By</h5>
+                        <label>Search Author</label>
+                        <div class="author-search-wrap">
+                            <input id="authorSearch" class="form-control" placeholder="Search by author name...">
+                            <i class="bi bi-search"></i>
+                        </div>
+
+                        <label>Sort By</label>
+                        <select id="authorSort" class="form-select">
+                            <option value="popular">Most Popular</option>
+                            <option value="name">Name A-Z</option>
+                            <option value="books">Number of Books</option>
+                        </select>
+
+                        <label class="mt-3">Number of Books</label>
+                        <div class="book-range-list">
+                            <label><input type="radio" name="bookRange" value="all" checked> <span>All</span></label>
+                            <label><input type="radio" name="bookRange" value="1-5"> <span>1 - 5 Books</span></label>
+                            <label><input type="radio" name="bookRange" value="6-10"> <span>6 - 10 Books</span></label>
+                            <label><input type="radio" name="bookRange" value="11-20"> <span>11 - 20 Books</span></label>
+                            <label><input type="radio" name="bookRange" value="20+"> <span>More than 20</span></label>
+                        </div>
+                        <button id="clearAuthorFilters" class="clear-author-btn"><i class="bi bi-trash3"></i> Clear Filters</button>
+                    </div>
+                </aside>
+
+                <div class="col-lg-9">
+                    <p id="authorStatus" class="author-status">Showing 1–12 of authors</p>
+                    <div id="alphabet" class="alphabet-bar"></div>
+
+                    <div id="authorsLoading" class="text-center py-5">
+                        <div class="spinner-border text-primary"></div><p class="mt-3">Loading authors...</p>
+                    </div>
+                    <div id="authorsError" class="alert alert-danger d-none">Unable to load author information. Please try again.</div>
+                    <div class="row g-3" id="authorCards"></div>
+                    <div id="authorsPagination" class="authors-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-3 col-md-6">
+                <div class="footer-logo">
+                    <div class="logo-icon"><i class="bi bi-book-half"></i></div>
+                    <div><span>Online</span><strong>Book Library</strong></div>
+                </div>
+                <p>Your digital reading companion.<br>Discover, read, and enjoy thousands<br>of books online.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-twitter"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <h5>Quick Links</h5>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="authors.html">Authors</a></li>
+                    <li><a href="favorites.html">Favorites</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <h5>Support</h5>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <h5>Contact Info</h5>
+                <p><i class="bi bi-envelope"></i> info@onlinebooklibrary.com</p>
+                <p><i class="bi bi-telephone"></i> +1 (555) 123-4567</p>
+                <p><i class="bi bi-geo-alt"></i> 123 Library St, Book City,<br>BC 12345</p>
+            </div>
+            <div class="col-lg-3">
+                <h5>Newsletter</h5>
+                <p>Subscribe to get updates on<br>new books and features.</p>
+                <form class="newsletter" id="newsletterForm">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit"><i class="bi bi-send"></i></button>
+                </form>
+            </div>
+        </div>
+        <hr>
+        <div class="copyright">© 2026 Online Book Library. All rights reserved.</div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="authors.js"></script>
+</body>
+</html>

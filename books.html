@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Books - Online Book Library</title>
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Books CSS -->
+    <link rel="stylesheet" href="books.css">
+</head>
+<body>
+<!-- ================================================= -->
+<!-- NAVBAR -->
+<!-- ================================================= -->
+<nav class="navbar navbar-expand-lg bg-white sticky-top shadow-sm">
+    <div class="container">
+        <!-- Logo -->
+        <a
+            class="navbar-brand d-flex align-items-center"
+            href="home.html">
+            <div class="logo-icon">
+                <i class="bi bi-book-half"></i>
+            </div>
+            <div class="logo-text">
+                <span>Online</span>
+                <strong>Book Library</strong>
+            </div>
+        </a>
+        <!-- Mobile Button -->
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <!-- Navigation -->
+        <div
+            class="collapse navbar-collapse"
+            id="navbarContent">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="home.html">
+                        Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a
+                        class="nav-link active"
+                        href="books.html">
+                        Books
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="categories.html">
+                        Categories
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="authors.html">
+                        Authors
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="book-details.html">
+                        Book Details
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="favorites.html">
+                        Favorites
+                    </a>
+                </li>
+            </ul>
+            <!-- Navbar Search -->
+            <form
+                class="d-flex search-box me-3"
+                id="navSearchForm">
+                <input
+                    type="text"
+                    class="form-control"
+                    id="navSearch"
+                    placeholder="Search books...">
+                <button
+                    class="btn search-btn"
+                    type="submit">
+                    <i class="bi bi-search"></i>
+                </button>
+            </form>
+            <!-- Favorites -->
+            <a
+                href="favorites.html"
+                class="icon-button me-2">
+                <i class="bi bi-heart"></i>
+            </a>
+            <!-- Login -->
+            <button
+                class="login-btn"
+                id="loginBtn">
+                <i class="bi bi-person"></i>
+                Login
+            </button>
+        </div>
+    </div>
+</nav>
+<!-- ================================================= -->
+<!-- PAGE HERO -->
+<!-- ================================================= -->
+<section class="page-hero">
+    <div class="container">
+        <div class="page-hero-content">
+            <span>OUR COLLECTION</span>
+            <h1>Explore Our Books</h1>
+            <p>
+                Discover thousands of books,
+                authors and stories.
+            </p>
+            <!-- Search -->
+            <form
+                class="page-search"
+                id="bookSearchForm">
+                <i class="bi bi-search"></i>
+                <input
+                    type="text"
+                    id="bookSearch"
+                    placeholder="Search by title or author...">
+                <button type="submit">
+                    Search
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+<!-- ================================================= -->
+<!-- BOOKS SECTION -->
+<!-- ================================================= -->
+<section class="books-section">
+    <div class="container">
+        <!-- Top -->
+        <div class="books-top">
+            <div>
+                <p class="small-title">
+                    Library Collection
+                </p>
+                <h2 id="resultTitle">
+                    All Books
+                </h2>
+                <p id="resultCount"
+                   class="result-count">
+                    Loading books...
+                </p>
+            </div>
+            <!-- Sort -->
+            <div class="sort-box">
+                <label for="sortBooks">
+                    Sort By
+                </label>
+                <select
+                    id="sortBooks"
+                    class="form-select">
+                    <option value="relevance">
+                        Relevance
+                    </option>
+                    <option value="title">
+                        Title A-Z
+                    </option>
+                    <option value="author">
+                        Author A-Z
+                    </option>
+                </select>
+            </div>
+        </div>
+        <div class="row g-4">
+            <!-- ================================================= -->
+            <!-- SIDEBAR -->
+            <!-- ================================================= -->
+            <div class="col-lg-3">
+                <div class="filter-card">
+                    <div class="filter-header">
+                        <h4>
+                            <i class="bi bi-funnel"></i>
+                            Filters
+                        </h4>
+                        <button
+                            id="clearFilters">
+                            Clear All
+                        </button>
+                    </div>
+                    <hr>
+                    <!-- Category -->
+                    <div class="filter-group">
+                        <h5>Category</h5>
+                        <div class="form-check">
+                            <input
+                                class="form-check-input category-filter"
+                                type="checkbox"
+                                value="fiction"
+                                id="fiction">
+                            <label
+                                class="form-check-label"
+                                for="fiction">
+                                Fiction
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input
+                                class="form-check-input category-filter"
+                                type="checkbox"
+                                value="science"
+                                id="science">
+                            <label
+                                class="form-check-label"
+                                for="science">
+                                Science
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input
+                                class="form-check-input category-filter"
+                                type="checkbox"
+                                value="technology"
+                                id="technology">
+                            <label
+                                class="form-check-label"
+                                for="technology">
+                                Technology
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input
+                                class="form-check-input category-filter"
+                                type="checkbox"
+                                value="history"
+                                id="history">
+                            <label
+                                class="form-check-label"
+                                for="history">
+                                History
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input
+                                class="form-check-input category-filter"
+                                type="checkbox"
+                                value="business"
+                                id="business">
+                            <label
+                                class="form-check-label"
+                                for="business">
+                                Business
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Language -->
+                    <div class="filter-group">
+                        <h5>Language</h5>
+                        <div class="form-check">
+                            <input
+                                class="form-check-input language-filter"
+                                type="radio"
+                                name="language"
+                                value="eng"
+                                id="english">
+                            <label
+                                class="form-check-label"
+                                for="english">
+                                English
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input
+                                class="form-check-input language-filter"
+                                type="radio"
+                                name="language"
+                                value="ara"
+                                id="arabic">
+                            <label
+                                class="form-check-label"
+                                for="arabic">
+                                Arabic
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Rating -->
+                    <div class="filter-group">
+                        <h5>Rating</h5>
+                        <div class="rating-filter">
+                            <button
+                                class="rating-btn"
+                                data-rating="4">
+                                <i class="bi bi-star-fill"></i>
+                                4+
+                            </button>
+                            <button
+                                class="rating-btn"
+                                data-rating="3">
+                                <i class="bi bi-star-fill"></i>
+                                3+
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- ================================================= -->
+            <!-- BOOKS -->
+            <!-- ================================================= -->
+            <div class="col-lg-9">
+                <!-- Loading -->
+                <div
+                    id="loading"
+                    class="text-center py-5">
+                    <div
+                        class="spinner-border text-primary">
+                    </div>
+                    <p class="mt-3">
+                        Loading books...
+                    </p>
+                </div>
+                <!-- Error -->
+                <div
+                    id="errorMessage"
+                    class="alert alert-danger d-none">
+                    Unable to load books.
+                </div>
+                <!-- Books -->
+                <div
+                    class="row g-4"
+                    id="booksContainer">
+                </div>
+                <!-- No Results -->
+                <div
+                    id="noResults"
+                    class="no-results d-none">
+                    <i class="bi bi-book"></i>
+                    <h4>No books found</h4>
+                    <p>
+                        Try another search.
+                    </p>
+                </div>
+                <!-- Pagination -->
+                <div
+                    class="pagination-container"
+                    id="pagination">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ================================================= -->
+<!-- FOOTER -->
+<!-- ================================================= -->
+<footer class="footer">
+    <div class="container">
+        <div class="row g-5">
+            <!-- About -->
+            <div class="col-lg-3 col-md-6">
+                <div class="footer-logo">
+                    <div class="logo-icon">
+                        <i class="bi bi-book-half"></i>
+                    </div>
+                    <div>
+                        <span>Online</span>
+                        <strong>Book Library</strong>
+                    </div>
+                </div>
+                <p>
+                    Your digital reading companion.
+                    Discover, read, and enjoy
+                    thousands of books online.
+                </p>
+                <div class="social-icons">
+                    <a href="#">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                    <a href="#">
+                        <i class="bi bi-twitter"></i>
+                    </a>
+                    <a href="#">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="#">
+                        <i class="bi bi-youtube"></i>
+                    </a>
+                </div>
+            </div>
+            <!-- Links -->
+            <div class="col-lg-2 col-md-6">
+                <h5>Quick Links</h5>
+                <ul>
+                    <li>
+                        <a href="home.html">
+                            Home
+                        </a>
+                    </li>
+                    <li>
+                        <a href="books.html">
+                            Books
+                        </a>
+                    </li>
+                    <li>
+                        <a href="categories.html">
+                            Categories
+                        </a>
+                    </li>
+                    <li>
+                        <a href="authors.html">
+                            Authors
+                        </a>
+                    </li>
+                    <li>
+                        <a href="favorites.html">
+                            Favorites
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <!-- Support -->
+            <div class="col-lg-2 col-md-6">
+                <h5>Support</h5>
+                <ul>
+                    <li>
+                        <a href="#">
+                            Help Center
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            Contact Us
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            Privacy Policy
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            Terms of Service
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            FAQ
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <!-- Contact -->
+            <div class="col-lg-2 col-md-6">
+                <h5>Contact Info</h5>
+                <p>
+                    <i class="bi bi-envelope"></i>
+                    info@onlinebooklibrary.com
+                </p>
+                <p>
+                    <i class="bi bi-telephone"></i>
+                    +1 (555) 123-4567
+                </p>
+                <p>
+                    <i class="bi bi-geo-alt"></i>
+                    123 Library St
+                </p>
+            </div>
+            <!-- Newsletter -->
+            <div class="col-lg-3">
+                <h5>Newsletter</h5>
+                <p>
+                    Subscribe to get updates
+                    about new books.
+                </p>
+                <form class="newsletter">
+                    <input
+                        type="email"
+                        placeholder="Your email"
+                        required>
+                    <button type="submit">
+                        <i class="bi bi-send"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <hr>
+        <div class="copyright">
+            © 2026 Online Book Library.
+            All rights reserved.
+        </div>
+    </div>
+</footer>
+<!-- Bootstrap JS -->
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+<!-- Books JS -->
+<script src="books.js"></script>
+</body>
+</html>
